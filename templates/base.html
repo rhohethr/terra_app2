@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>{% block title %}Terra App{% endblock %}</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+        }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+        <div class="text-center">
+            <img src="{{ url_for('static', filename='terra_logo.png') }}" alt="Terra Logo" width="100">
+        </div>
+
+        <ul class="nav nav-tabs mt-4">
+            <li class="nav-item">
+                <a class="nav-link {% if active_tab == 'merger' %}active{% endif %}" href="{{ url_for('merger') }}">Excel Merger</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if active_tab == 'reporter' %}active{% endif %}" href="{{ url_for('reporter') }}">Report Generator</a>
+            </li>
+        </ul>
+
+        <div class="mt-4">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Report Generator{% endblock %}
+{% block content %}
+    <h1>Upload Excel File for Report Generation</h1>
+    <form method="post" enctype="multipart/form-data">
+        <input type="file" name="file">
+        <input type="submit" value="Upload">
+    </form>
+    {% if filename %}
+        <h2>File Uploaded: {{ filename }}</h2>
+        <a href="/generate_identified/{{ filename }}"><button>Generate report of Identified Land owners</button></a>
+        <a href="/generate_not_identified/{{ filename }}"><button>Generate report of not identified owners</button></a>
+    {% endif %}
+{% endblock %}
